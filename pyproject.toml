@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omni-parser"
+version = "0.1.0"
+description = "A modular Python library for extracting clean text, tables, and YouTube transcripts from URLs."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "OmniParser contributors" }]
+dependencies = [
+    "httpx>=0.28",
+    "fake-useragent>=1.4",
+    "trafilatura>=1.6",
+    "pandas>=2.0",
+    "lxml>=4.9",
+    "html5lib>=1.1",
+    "youtube-transcript-api>=1.0",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "respx>=0.20",
+]
+youtube-proxy = [
+    "requests[socks]>=2.31",
+]
+
+[tool.setuptools.packages.find]
+include = ["omni_parser*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
